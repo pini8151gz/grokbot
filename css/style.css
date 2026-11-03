@@ -220,3 +220,10 @@ dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94
 .pcard{scroll-margin-top:80px}
 @media print{.top,.tabs,.side,.scrim,.skip,.totop,.toast,#certlock,.note,.phead,.cf,.btn{display:none!important}body{background:#fff!important;color:#000!important}.lay,.wrap{display:block!important;margin:0!important;padding:0!important;max-width:none!important}#cert{box-shadow:none!important;border:3px double #6d4aff!important;break-inside:avoid;page-break-inside:avoid}*{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){.totop,.quick a{transition:none}}
+/* scroll-anim v3 */
+.js .sa{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .7s var(--sd,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--sd,0ms)}.js .sa.in{opacity:1;transform:none}
+.js .blob:not(.vis),.js .pglow:not(.vis),.js .pcard:not(.vis)::before,.js .hs:not(.vis),.js .pulse:not(.vis),.js .hl-pane:not(.vis) .s-pane,.js .hl-rt:not(.vis) .s-rt,.js .pt-cur:not(.vis),.js .typing:not(.vis) i{animation-play-state:paused}
+.js .ctx:not(.in),.js .seal:not(.in){animation:none}.js .ctx.in,.js .seal.in{animation:pop .6s}
+@media(max-width:699px){.js .sa{transform:translateY(14px);transition-duration:.5s}}
+@media(prefers-reduced-motion:reduce){.js .sa{opacity:1;transform:none}}
+@media print{.sa{opacity:1!important;transform:none!important}}

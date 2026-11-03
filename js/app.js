@@ -47,7 +47,7 @@ $$('[data-sim] .replay').forEach(b=>b.addEventListener('click',()=>{const t=b.cl
 const sk=document.querySelector('.skip');if(sk)sk.onclick=e=>{e.preventDefault();const m=document.getElementById('main');m.focus();m.scrollIntoView()};
 })();
 ;(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const t=document.querySelector('.pt-t');if(t){const s=t.dataset.type;if(RM)t.textContent=s;else{let i=0;const go=()=>{t.textContent=s.slice(0,++i);if(i<s.length)setTimeout(go,45);else setTimeout(()=>{i=0;go()},2600)};go()}}
+const t=document.querySelector('.pt-t');if(t){const s=t.dataset.type,box=t.closest('.pterm')||t;if(RM||!('IntersectionObserver' in window))t.textContent=s;else{let i=0,on=false,tm;const go=()=>{tm=null;if(!on)return;t.textContent=s.slice(0,++i);box.dataset.typed=i;if(i<s.length)tm=setTimeout(go,45);else tm=setTimeout(()=>{i=0;go()},2600)};new IntersectionObserver(es=>es.forEach(e=>{on=e.isIntersecting;box.classList.toggle('typing-on',on);if(on&&!tm)go()}),{threshold:.25}).observe(box)}}
 function fb(txt){const a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,txt.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
 async function copy(txt){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(txt);return true}catch(e){}}return fb(txt)}
 document.querySelectorAll('.pcopy').forEach(b=>b.addEventListener('click',async ev=>{const txt=document.getElementById(b.dataset.copy).textContent,st=b.parentNode.querySelector('.pst'),l=b.querySelector('span');const ok=await copy(txt);window.__lastCopy=txt;
@@ -63,4 +63,20 @@ const rs=$('#resume');if(rs){let d={};try{d=(JSON.parse(localStorage.getItem('gb
 const tt=$('#totop');if(tt){const f=()=>tt.classList.toggle('on',scrollY>700);addEventListener('scroll',f,{passive:true});f();tt.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const m=$('#main');m&&m.focus({preventScroll:true})}}
 // close mobile menu after picking a link
 $$('.side a').forEach(a=>a.addEventListener('click',()=>{const s=$('#side');if(s&&s.classList.contains('open')){s.classList.remove('open');const sc=$('#scrim');sc&&sc.classList.remove('on')}}));
+})();
+;/* scroll-triggered animations v3 */(()=>{const d=document,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,IO='IntersectionObserver' in window,$$=q=>[...d.querySelectorAll(q)];
+const SEL='main .step,main figure,main .chc,main .pcard,main .ptip,main .nc,main .try,main .rb,main .ring,main .card,main .gl>div,main table,main .pfb,main h2,main .secth,main #cert,main .mapw,main .learn,main .goal,main blockquote';
+let k=0;$$(SEL).forEach(e=>{if(e.closest('.rv,.sa'))return;e.classList.add('sa');e.style.setProperty('--sd',(k++%4)*70+'ms')});
+const all=()=>$$('.rv,.sa,[data-sim],[data-flow],.pfb,.ctx,.seal');
+if(RM||!IO){all().forEach(e=>e.classList.add('in'));$$('[data-sim],[data-flow]').forEach(e=>e.classList.add('play'));d.documentElement.classList.add('vis-all');return}
+const play=el=>{el.classList.remove('play');void el.offsetWidth;el.classList.add('play')};
+const once=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');if(t.matches('[data-sim],[data-flow]')&&!t.classList.contains('play'))play(t);once.unobserve(t)}),{threshold:0,rootMargin:'0px 0px -12% 0px'});
+all().forEach(e=>{if(!e.classList.contains('in'))once.observe(e)});
+// looping effects: run only while visible
+const LOOP='.blob,.pglow,.pcard,.pterm .pt-cur,.hs,.pulse,.hl-pane,.hl-rt,.typing,.pt-cur,.ptbox,.term,[data-sim],[data-flow]';
+const loop=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)),{threshold:.01});
+$$(LOOP).forEach(e=>loop.observe(e));
+// failsafe: nothing above the fold bottom stays hidden
+const fs=()=>all().forEach(e=>{if(!e.classList.contains('in')&&e.getBoundingClientRect().top<innerHeight){e.classList.add('in');if(e.matches('[data-sim],[data-flow]'))play(e)}});
+addEventListener('load',()=>setTimeout(fs,1200));addEventListener('hashchange',()=>setTimeout(fs,400));addEventListener('pageshow',ev=>{if(ev.persisted)fs()});
 })();
