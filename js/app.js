@@ -1,0 +1,48 @@
+(()=>{document.documentElement.classList.add('js');const K='gbc-v2';let S;try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}S.d=S.d||{};S.x=S.x||{};
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},$=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,pad=i=>'lesson-'+String(i).padStart(2,'0')+'.html';
+const nextUndone=()=>{for(let i=1;i<=N;i++)if(!S.d[i])return i;return 0};
+function toast(t){let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function confetti(n){if(RM)return;const c=['#6d4aff','#ff7a59','#c04cf5','#16a36a','#ffb020'];for(let i=0;i<n;i++){const p=document.createElement('i');p.className='cf';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3800)}}
+function ui(){const n=Object.keys(S.d).length,f=n/N;$('#pt')&&($('#pt').textContent=n+'/'+N);const mr=$('#mr');if(mr)mr.style.strokeDashoffset=94.2*(1-f);
+$$('.side a[data-l]').forEach(a=>a.classList.toggle('dn',!!S.d[a.dataset.l]));const p=$('#pct');if(p)p.textContent=Math.round(100*f)+'%';
+const nu=nextUndone(),href=nu?pad(nu):'certificate.html';$$('a[href="#continue"]').forEach(a=>a.href=href);
+const c=$('#cont');if(c){c.href=href;if(n)c.querySelector('span').textContent=nu?'המשך מאיפה שעצרת':'לתעודה 🎓'}const c2=$('#cont2');if(c2)c2.href=href;
+$$('.ring').forEach(r=>{const ids=r.dataset.ch=='all'?Array.from({length:N},(_,i)=>String(i+1)):r.dataset.ch.split(','),k=ids.filter(i=>S.d[i]).length,ff=k/ids.length;r.querySelector('.rf').style.strokeDashoffset=113.1*(1-ff);const card=r.closest('.chc');if(card){card.querySelector('.rt').textContent=Math.round(ff*100)+'%';card.classList.toggle('full',ff==1);card.classList.toggle('cur',!!nu&&ids.includes(String(nu)))}});
+const b=$('#done');if(b){const y=!!S.d[b.dataset.l];b.classList.toggle('y',y);b.querySelector('.dt').textContent=y?'השיעור הושלם · לחץ לביטול':'סיימתי את השיעור'}
+$$('[data-did]').forEach(x=>{const y=!!S.x[x.dataset.did];x.classList.toggle('y',y);x.lastChild.textContent=y?' התרגיל בוצע':' עשיתי את התרגיל'});
+if($('#cdone')){$('#cdone').textContent=n;$('#cert').hidden=n<N;$('#certlock').hidden=n>=N;$('#cdate').textContent=new Date().toLocaleDateString('he-IL');const cn=$('#cname');cn.value=S.name||'';cn.oninput=()=>{S.name=cn.value;sv()}}}
+const b=$('#done');if(b)b.onclick=()=>{const l=b.dataset.l;if(S.d[l]){delete S.d[l];sv();ui();return}S.d[l]=1;sv();ui();
+if(Object.keys(S.d).length==N){confetti(140);toast('🎉 סיימת את כל הקורס! התעודה מחכה לך')}else if(b.dataset.last=='1'){confetti(90);toast('🏆 כל הכבוד! סיימת פרק')}else{confetti(30);toast('✓ השיעור נשמר. ממשיכים?')}const nx=$('.next');if(nx)setTimeout(()=>nx.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'}),400)};
+$$('[data-did]').forEach(x=>x.onclick=()=>{const l=x.dataset.did;S.x[l]=!S.x[l];if(S.x[l]&&!S.d[l]){S.d[l]=1;toast('✓ מעולה! השיעור סומן כהושלם');confetti(24)}sv();ui()});
+const r=$('#reset');if(r)r.onclick=()=>{if(confirm('לאפס את כל ההתקדמות?')){S={d:{},x:{}};sv();location.reload()}};
+const m=$('#menu'),tm=$('#tmenu'),sd=$('#side'),sc=$('#scrim');const tog=o=>{sd.classList.toggle('open',o);sc.classList.toggle('on',o);m&&m.setAttribute('aria-expanded',o)};
+if(m)m.onclick=()=>tog(!sd.classList.contains('open'));if(tm)tm.onclick=()=>tog(true);if(sc)sc.onclick=()=>tog(false);if(m)m.style.display=matchMedia('(min-width:1100px)').matches?'none':'inline-flex';
+const gs=$('#gs');if(gs){const f=()=>{const v=gs.value.trim().toLowerCase();let k=0;$$('.gl>div').forEach(d=>{const s=!v||d.textContent.toLowerCase().includes(v);d.hidden=!s;k+=s});$('#gcount').textContent=k+' מונחים'};gs.oninput=f;f()}
+$$('.hs').forEach(h=>h.onclick=()=>{$$('.hs').forEach(x=>x.classList.remove('sel'));h.classList.add('sel');const mi=$('#mapinfo');mi.innerHTML='';const t=document.createElement('b');t.textContent=h.textContent+'. '+h.dataset.t;const d=document.createElement('p');d.textContent=h.dataset.d;const a=document.createElement('a');a.href=h.dataset.u;a.className='btn';a.textContent='לשיעור המתאים ←';mi.append(t,d,a)});
+// animations: chat sims + flows play when visible
+const play=el=>{el.classList.remove('play');void el.offsetWidth;el.classList.add('play')};
+$$('[data-sim]').forEach(s=>{const n=s.querySelectorAll('.m:not(.typing)').length;const t=s.querySelector('.typing');if(t)t.style.setProperty('--n',n-.4);s.querySelector('.replay').onclick=()=>play(s)});
+$$('[data-flow]').forEach(s=>s.querySelector('.replay').onclick=()=>play(s));
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.matches('[data-sim],[data-flow]'))play(e.target);io.unobserve(e.target)}}),{threshold:.15}):null;
+$$('.rv,[data-sim],[data-flow]').forEach(e=>io?io.observe(e):(e.classList.add('in','play')));
+// search
+function openS(){if($('.sov'))return;const o=document.createElement('div');o.className='sov';o.innerHTML='<div class="sbox" role="dialog" aria-label="חיפוש"><input id="sq" type="search" placeholder="חפש שיעור או מונח…" aria-label="חיפוש"><div id="sr"></div></div>';document.body.appendChild(o);const i=$('#sq'),rr=$('#sr');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const go=()=>{const v=i.value.trim().toLowerCase();const res=(window.IDX||[]).filter(x=>!v||(x.t+' '+x.x).toLowerCase().includes(v)).slice(0,12);rr.innerHTML=res.map((x,j)=>`<a class="${j?'':'f'}" href="${x.u}">${esc(x.t)}<small>${esc(x.x.trim().slice(0,90))}…</small></a>`).join('')||'<p>אין תוצאות</p>'};i.oninput=go;go();i.focus();
+o.onclick=e=>{if(e.target==o)o.remove()};i.onkeydown=e=>{if(e.key=='Enter'){const a=rr.querySelector('a');if(a)location.href=a.href}if(e.key=='Escape')o.remove()}}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();openS()}if(e.key=='Escape'){$('.sov')&&$('.sov').remove();sd&&tog(false)}});const sb=$('#sbtn');if(sb)sb.onclick=openS;
+ui()})();
+
+(()=>{const $$=q=>[...document.querySelectorAll(q)],K='gbc-v2';let S;const ld=()=>{try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}S.c=S.c||{};S.d=S.d||{}};const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+$$('.cks').forEach(u=>{const n=+u.dataset.n,box=u.closest('.try'),tp=box.querySelector('.tp');const upd=()=>{const k=u.querySelectorAll('input:checked').length;tp.textContent=k?(k==n?'🎉 סימנת את כל השלבים. אפשר ללחוץ "סיימתי את השיעור".':`סימנת ${k} מתוך ${n} שלבים`):'';box.classList.toggle('all',k==n)};
+u.querySelectorAll('input').forEach(c=>{ld();c.checked=!!S.c[c.dataset.ck];c.onchange=()=>{ld();if(c.checked)S.c[c.dataset.ck]=1;else delete S.c[c.dataset.ck];sv();upd()}});upd()});
+// lightbox
+let dlg,last;$$('.zoom').forEach(z=>z.onclick=()=>{last=z;if(!dlg){dlg=document.createElement('dialog');dlg.className='lb';dlg.setAttribute('aria-label','תמונה מוגדלת');document.body.appendChild(dlg);dlg.addEventListener('close',()=>last&&last.focus());dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()})}
+const cap=z.closest('figure').querySelector('figcaption');dlg.innerHTML='<button class="lbx" type="button" aria-label="סגירה">✕</button><div class="lbi" dir="ltr"></div><p class="lbc"></p>';[...z.childNodes].forEach(n=>dlg.querySelector('.lbi').appendChild(n.cloneNode(true)));dlg.querySelector('.lbc').textContent=cap?cap.textContent:'';dlg.querySelector('.lbx').onclick=()=>dlg.close();
+if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');dlg.querySelector('.lbx').focus()});
+// sim transcript announce on replay
+$$('[data-sim] .replay').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('[data-sim]').querySelector('.simt');if(t){const x=t.textContent;t.textContent='';setTimeout(()=>t.textContent=x,60)}}));
+// skip link focus
+const sk=document.querySelector('.skip');if(sk)sk.onclick=e=>{e.preventDefault();const m=document.getElementById('main');m.focus();m.scrollIntoView()};
+})();
