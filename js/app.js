@@ -6,7 +6,7 @@ function toast(t){let e=$('.toast');if(!e){e=document.createElement('div');e.cla
 function confetti(n){if(RM)return;const c=['#6d4aff','#ff7a59','#c04cf5','#16a36a','#ffb020'];for(let i=0;i<n;i++){const p=document.createElement('i');p.className='cf';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3800)}}
 function ui(){const n=Object.keys(S.d).length,f=n/N;$('#pt')&&($('#pt').textContent=n+'/'+N);const mr=$('#mr');if(mr)mr.style.strokeDashoffset=94.2*(1-f);
 $$('.side a[data-l]').forEach(a=>a.classList.toggle('dn',!!S.d[a.dataset.l]));const p=$('#pct');if(p)p.textContent=Math.round(100*f)+'%';
-const nu=nextUndone(),href=nu?pad(nu):'certificate.html';$$('a[href="#continue"]').forEach(a=>a.href=href);
+const nu=nextUndone(),href=nu?pad(nu):'certificate.html';$$('a[href$="#continue"]').forEach(a=>a.href=href);
 const c=$('#cont');if(c){c.href=href;if(n)c.querySelector('span').textContent=nu?'המשך מאיפה שעצרת':'לתעודה 🎓'}const c2=$('#cont2');if(c2)c2.href=href;
 $$('.ring').forEach(r=>{const ids=r.dataset.ch=='all'?Array.from({length:N},(_,i)=>String(i+1)):r.dataset.ch.split(','),k=ids.filter(i=>S.d[i]).length,ff=k/ids.length;r.querySelector('.rf').style.strokeDashoffset=113.1*(1-ff);const card=r.closest('.chc');if(card){card.querySelector('.rt').textContent=Math.round(ff*100)+'%';card.classList.toggle('full',ff==1);card.classList.toggle('cur',!!nu&&ids.includes(String(nu)))}});
 const b=$('#done');if(b){const y=!!S.d[b.dataset.l];b.classList.toggle('y',y);b.querySelector('.dt').textContent=y?'השיעור הושלם · לחץ לביטול':'סיימתי את השיעור'}
@@ -55,3 +55,12 @@ if(!RM){const r=b.getBoundingClientRect(),z=document.createElement('i');z.classN
 const c=['#6d4aff','#ff7a59','#c04cf5','#16a36a','#ffb020'];for(let i=0;i<14;i++){const p=document.createElement('i');p.className='pspark';const a=i/14*6.283,R=50+Math.random()*40;p.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${c[i%5]};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px`;document.body.appendChild(p);setTimeout(()=>p.remove(),900)}}
 if(ok){b.classList.add('ok');l.textContent='הועתק ✓';st.textContent='הפרומפט הועתק ללוח'}else{l.textContent='סמן והעתק ידנית';st.textContent='ההעתקה נכשלה. פתח את הפרומפט המלא וסמן אותו';const d=b.parentNode.querySelector('details');d.open=true;const s=getSelection(),rg=document.createRange();rg.selectNodeContents(document.getElementById(b.dataset.copy));s.removeAllRanges();s.addRange(rg)}
 clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');l.textContent='העתק פרומפט';st.textContent=''},2400)}))})();
+;(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const openSearch=()=>{const b=$('#sbtn');if(b)b.click()};$$('.tsearch').forEach(b=>b.onclick=openSearch);
+// resume card on home
+const rs=$('#resume');if(rs){let d={};try{d=(JSON.parse(localStorage.getItem('gbc-v2'))||{}).d||{}}catch(e){}const n=Object.keys(d).length;if(n){const links=$$('.side a[data-l]');const nx=links.find(a=>!d[a.dataset.l]);rs.hidden=false;if(nx){$('#rtitle').textContent=nx.dataset.l+'. '+nx.textContent.trim();$('#rgo').href=nx.getAttribute('href')}else{$('#rtitle').textContent='סיימת את כל השיעורים 🎉';$('#rgo').href='certificate.html';$('#rgo').textContent='לתעודה ←'}}}
+// back to top
+const tt=$('#totop');if(tt){const f=()=>tt.classList.toggle('on',scrollY>700);addEventListener('scroll',f,{passive:true});f();tt.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const m=$('#main');m&&m.focus({preventScroll:true})}}
+// close mobile menu after picking a link
+$$('.side a').forEach(a=>a.addEventListener('click',()=>{const s=$('#side');if(s&&s.classList.contains('open')){s.classList.remove('open');const sc=$('#scrim');sc&&sc.classList.remove('on')}}));
+})();
