@@ -46,3 +46,12 @@ $$('[data-sim] .replay').forEach(b=>b.addEventListener('click',()=>{const t=b.cl
 // skip link focus
 const sk=document.querySelector('.skip');if(sk)sk.onclick=e=>{e.preventDefault();const m=document.getElementById('main');m.focus();m.scrollIntoView()};
 })();
+;(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const t=document.querySelector('.pt-t');if(t){const s=t.dataset.type;if(RM)t.textContent=s;else{let i=0;const go=()=>{t.textContent=s.slice(0,++i);if(i<s.length)setTimeout(go,45);else setTimeout(()=>{i=0;go()},2600)};go()}}
+function fb(txt){const a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,txt.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+async function copy(txt){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(txt);return true}catch(e){}}return fb(txt)}
+document.querySelectorAll('.pcopy').forEach(b=>b.addEventListener('click',async ev=>{const txt=document.getElementById(b.dataset.copy).textContent,st=b.parentNode.querySelector('.pst'),l=b.querySelector('span');const ok=await copy(txt);window.__lastCopy=txt;
+if(!RM){const r=b.getBoundingClientRect(),z=document.createElement('i');z.className='prip';const d=Math.max(r.width,r.height);z.style.cssText=`width:${d}px;height:${d}px;left:${ev.clientX-r.left-d/2}px;top:${ev.clientY-r.top-d/2}px`;b.appendChild(z);setTimeout(()=>z.remove(),700);
+const c=['#6d4aff','#ff7a59','#c04cf5','#16a36a','#ffb020'];for(let i=0;i<14;i++){const p=document.createElement('i');p.className='pspark';const a=i/14*6.283,R=50+Math.random()*40;p.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${c[i%5]};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px`;document.body.appendChild(p);setTimeout(()=>p.remove(),900)}}
+if(ok){b.classList.add('ok');l.textContent='הועתק ✓';st.textContent='הפרומפט הועתק ללוח'}else{l.textContent='סמן והעתק ידנית';st.textContent='ההעתקה נכשלה. פתח את הפרומפט המלא וסמן אותו';const d=b.parentNode.querySelector('details');d.open=true;const s=getSelection(),rg=document.createRange();rg.selectNodeContents(document.getElementById(b.dataset.copy));s.removeAllRanges();s.addRange(rg)}
+clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');l.textContent='העתק פרומפט';st.textContent=''},2400)}))})();
