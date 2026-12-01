@@ -245,3 +245,10 @@ html:not(.js) .sim .replay,html:not(.js) .flow .replay{display:none}
 html:not(.js) .st{opacity:1}
 .hs-name{left:44%;top:2%}
 .keys .card{flex-wrap:wrap;gap:4px 12px}.keys .card .kt{flex-basis:100%;margin-top:0}
+
+/* הגעה מדף הכניסה */
+.arrive{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#2a1d5c,#0b0816 70%);color:#fff;pointer-events:none;transition:opacity .9s ease .25s}
+.arrive b{font-size:clamp(22px,5vw,34px);letter-spacing:-.01em;transition:transform .9s cubic-bezier(.2,.7,.2,1) .2s,opacity .7s ease .2s}
+.arrive.out{opacity:0}.arrive.out b{transform:scale(1.15);opacity:0}
+@media(prefers-color-scheme:light){.arrive{background:radial-gradient(circle at 50% 50%,#fff,#f1e9ff 70%);color:#1f1a24}}
+@media(prefers-reduced-motion:reduce){.arrive{transition:opacity .35s ease}.arrive b{transition:none}.arrive.out b{transform:none}}

@@ -87,3 +87,11 @@ $$(LOOP).forEach(e=>loop.observe(e));
 const fs=()=>all().forEach(e=>{if(!e.classList.contains('in')&&e.getBoundingClientRect().top<innerHeight){e.classList.add('in');if(e.matches('[data-sim],[data-flow]'))play(e)}});
 addEventListener('load',()=>setTimeout(fs,1200));addEventListener('hashchange',()=>setTimeout(fs,400));addEventListener('pageshow',ev=>{if(ev.persisted)fs()});
 })();
+
+/* כניסה: דלת לבית, הגעה רכה אחרי המעבר, וטעינת המעקב המקומי */
+(()=>{const d=document,ss=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};let u=null,p=null;try{u=JSON.parse(localStorage.getItem('gbc-user'));p=JSON.parse(localStorage.getItem('gbc-v2'))}catch(e){}
+const home=/(^|\/)(index\.html)?$/.test(location.pathname),fresh=!(u&&u.name)&&!(p&&(Object.keys(p.d||{}).length||p.last));
+if(home&&fresh&&!ss('gbc-skip')&&!/[?&]noenter\b/.test(location.search)){location.replace('enter.html');return}
+if(ss('gbc-arrive')){try{sessionStorage.removeItem('gbc-arrive')}catch(e){}const o=d.createElement('div');o.className='arrive';o.setAttribute('aria-hidden','true');
+ if(u&&u.name){const b=d.createElement('b');b.textContent='ברוך הבא, '+u.name;o.appendChild(b)}d.body.appendChild(o);requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('out')));setTimeout(()=>o.remove(),1600)}
+const s=d.createElement('script');s.src='js/track.js';s.defer=true;d.head.appendChild(s)})();
